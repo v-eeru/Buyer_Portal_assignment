@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<script>
+  if (!localStorage.getItem("token")) {
+    window.location.href = "/";
+  }
+</script>
+
+<h2>Buyer Dashboard</h2>
+
+<div id="userInfo"></div>
+
+<button onclick="logout()">Logout</button>
+
+<hr>
+
+<h3>Add Favourite Property</h3>
+<input id="prop" placeholder="Enter property name">
+<button onclick="addFav()">Add</button>
+
+<hr>
+
+<h3>My Favourites</h3>
+<ul id="list"></ul>
+
+<script src="/static/script.js"></script>
+<script>
+    loadFavourites();
+
+    const name = localStorage.getItem("name");
+    const role = localStorage.getItem("role");
+
+    document.getElementById("userInfo").innerHTML =
+        `<b>Name:</b> ${name} <br> <b>Role:</b> ${role}`;
+</script>
+
+</body>
+</html>
